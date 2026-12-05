@@ -1,51 +1,142 @@
+
 <style>
-  .search-btn {
-    background-color: #fe424d;
-    color: #fff;
-    border-radius: 25px;
-    padding: 0 1rem 0 1rem;
+  
+.search-btn {
+  background-color: #fe424d;
+  color: #fff;
+  border-radius: 25px;
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+}
+
+.search-btn:hover {
+  background-color: #fe424d;
+  color: #fff;
+}
+
+.search-btn i {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+.search-inp {
+  border-radius: 25px;
+  padding: 0.5rem 1rem;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Navbar responsive */
+.navbar {
+  padding: 0.7rem 1rem;
+}
+
+.navbar-brand {
+  font-size: 1.6rem;
+}
+
+.navbar-nav .nav-link {
+  padding: 0.6rem 0.8rem;
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  .navbar {
+    padding: 0.6rem 0.8rem;
   }
-  .search-btn:hover {
-    background-color: #fe424d;
-    color: #fff;
+
+  .navbar-collapse {
+    padding: 0.8rem 0;
   }
-  .search-btn i {
-    display: inline;
-    margin-right: 0.5rem;
+
+  .navbar-collapse .navbar-nav {
+    margin-left: 0 !important;
+    width: 100%;
   }
+
+  .navbar-collapse form {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0.8rem;
+  }
+
   .search-inp {
-    border-radius: 25px;
-    padding: 0.5rem 3rem 0.5rem 3rem;
+    flex: 1;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
   }
+
+  .search-btn {
+    padding: 0.5rem 0.9rem;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.65rem 0.2rem;
+  }
+}
+
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light sticky-top border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+
+<nav class="navbar navbar-expand-md navbar-light bg-white sticky-top border-bottom">
+  <div class="container-fluid px-lg-5">
+
+    <!-- Brand -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+      <span class="brand-name">WanderLust</span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- Navbar Content -->
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
+
+      <!-- Left Links -->
+      <div class="navbar-nav nav-left">
         <a class="nav-link" href="/listings">Explore</a>
       </div>
-      <div class="navbar-nav ms-auto">
-        <form class="d-flex" role="search">
-          <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations"/>
-          <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-        </form>
-      </div>
-      <div class="navbar-nav ms-auto">
+
+      <!-- Search -->
+      <form class="nav-search" role="search">
+        <input
+          class="form-control search-inp"
+          type="search"
+          placeholder="Search destinations"
+          aria-label="Search destinations"
+        />
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Search</span>
+        </button>
+      </form>
+
+      <!-- Right Links -->
+      <div class="navbar-nav nav-right">
         <a class="nav-link" href="/listings/new">Airbnb your home</a>
+
         <% if(!currUser) { %>
-          <a class="nav-link" href="/signup"><b>Sign up</b></a>
-          <a class="nav-link" href="/login"><b>Log in</b></a>
-          <% } %>
-            <% if(currUser) { %>
-              <a class="nav-link" href="/logout"><b>Log Out</b></a>
-              <% } %>
+          <a class="nav-link auth-link" href="/signup">Sign up</a>
+          <a class="nav-link auth-link" href="/login">Log in</a>
+        <% } %>
+
+        <% if(currUser) { %>
+          <a class="nav-link auth-link" href="/logout">Log Out</a>
+        <% } %>
       </div>
+
     </div>
   </div>
 </nav>

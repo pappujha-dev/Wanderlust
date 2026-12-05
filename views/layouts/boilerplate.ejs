@@ -26,6 +26,99 @@
       rel="stylesheet"
     />
     <link href="/CSS/rating.css" rel="stylesheet" />
+
+<style>
+    /* Global responsive settings */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        width: 100%;
+        overflow-x: clip;
+    }
+
+    body {
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: clip;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    /* Responsive Mapbox */
+    #map {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Responsive forms */
+    input,
+    textarea,
+    select {
+        max-width: 100%;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+        .container {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        img {
+            height: auto;
+        }
+
+        #map {
+            width: 100%;
+            min-height: 280px;
+        }
+
+        button,
+        .btn {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .container {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 16px;
+        }
+    }
+</style>
+
     <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
   </head>
